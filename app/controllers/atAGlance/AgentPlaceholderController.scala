@@ -16,6 +16,7 @@
 
 package controllers.atAGlance
 
+import models.NormalMode
 import controllers.actions.AgentIdentifierAction
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -32,7 +33,7 @@ class AgentPlaceholderController @Inject()(
 
   def downloadClients(): Action[AnyContent]   = page("agentPlaceholder.downloadClients", routes.AgentClientsController.onPageLoad().url)
   def filingChoices(): Action[AnyContent]     = page("agentPlaceholder.filingChoices", routes.AgentPlaceholderController.filingChoices().url)
-  def noticeOptions(): Action[AnyContent]     = page("agentPlaceholder.noticeOptions", routes.AgentPlaceholderController.noticeOptions().url)
+  def noticeOptions(): Action[AnyContent]     = page("agentPlaceholder.noticeOptions", controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(NormalMode).url)
   def notificationEmail(): Action[AnyContent] = page("agentPlaceholder.notificationEmail", routes.AgentPlaceholderController.notificationEmail().url)
 
   private def page(key: String, current: String): Action[AnyContent] = identify { implicit request =>

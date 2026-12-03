@@ -16,6 +16,7 @@
 
 package viewmodels.agent
 
+import models.NormalMode
 import config.FrontendAppConfig
 import controllers.routes
 import play.api.i18n.Messages
@@ -32,7 +33,7 @@ class AgentNavigation @Inject()(config: FrontendAppConfig) {
       item("agent.nav.clients", controllers.atAGlance.routes.AgentClientsController.onPageLoad().url),
       filingOnlyService,
       item("agent.nav.recentNotices", config.recentNoticesUrl(agentReference)),
-      item("agent.nav.noticeOptions", controllers.atAGlance.routes.AgentPlaceholderController.noticeOptions().url),
+      noticeOptions,
       item("agent.nav.notificationsEmail", controllers.atAGlance.routes.AgentPlaceholderController.notificationEmail().url),
       faqs
     ))
@@ -47,6 +48,11 @@ class AgentNavigation @Inject()(config: FrontendAppConfig) {
 
   private def atAGlance(implicit messages: Messages): ServiceNavigationItem =
     item("agent.nav.atAGlance", atAGlanceUrl)
+
+  private def noticeOptionsUrl: String = controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(NormalMode).url
+
+  private def noticeOptions(implicit messages: Messages): ServiceNavigationItem =
+    item("agent.nav.noticeOptions", noticeOptionsUrl)
 
   private def filingOnlyService(implicit messages: Messages): ServiceNavigationItem =
     item("agent.nav.filingOnlyService", controllers.atAGlance.routes.AgentPlaceholderController.filingChoices().url)

@@ -16,6 +16,7 @@
 
 package controllers.atAGlance
 
+import models.NormalMode
 import base.SpecBase
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
@@ -27,7 +28,6 @@ class AgentPlaceholderControllerSpec extends SpecBase {
     Seq(
       controllers.atAGlance.routes.AgentPlaceholderController.downloadClients().url   -> "Download your client list",
       controllers.atAGlance.routes.AgentPlaceholderController.filingChoices().url     -> "Filing only service",
-      controllers.atAGlance.routes.AgentPlaceholderController.noticeOptions().url     -> "Notice options",
       controllers.atAGlance.routes.AgentPlaceholderController.notificationEmail().url -> "Notifications email"
     ).foreach { case (url, heading) =>
 
