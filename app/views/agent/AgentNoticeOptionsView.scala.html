@@ -1,0 +1,82 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.agent.AgentCaption
+@import viewmodels.agent.AgentNavigation
+@import views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+
+@this(
+    layout: templates.Layout,
+    formHelper: FormWithCSRF,
+    navigation: AgentNavigation,
+    caption: AgentCaption,
+    p: Paragraph,
+    govukErrorSummary: GovukErrorSummary,
+    govukCheckboxes: GovukCheckboxes,
+    govukButton: GovukButton,
+    govukDetails: GovukDetails
+)
+
+
+@(form: Form[_], mode: Mode, agentReference: String)(implicit request: Request[_], messages: Messages)
+
+
+
+@layout(
+    pageTitle = title(form, messages("agentNoticeOptions.title")),
+    showBackLink = false,
+    serviceNavigation = Some(navigation.full(agentReference, controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(mode).url))
+) {
+
+    @formHelper(action = controllers.noticeOptions.routes.AgentNoticeOptionsController.onSubmit(mode), Symbol("autoComplete") -> "off") {
+
+        @caption(agentReference)
+
+        <h1 class="govuk-heading-xl">@messages("agentNoticeOptions.heading")</h1>
+
+        @if(form.errors.nonEmpty) {
+            @govukErrorSummary(ErrorSummaryViewModel(form, errorLinkOverrides = Map("value" -> "value_0")))
+        }
+
+
+        @p("agentNoticeOptions.paragraph")
+        @govukDetails(Details(
+        summary = Text(messages("agentNoticeOptions.details.summary")),
+        content = HtmlContent(p("agentNoticeOptions.details.content"))
+        ))
+
+        @govukCheckboxes(
+            CheckboxesViewModel(
+                form   = form,
+                name   = "value",
+                legend = LegendViewModel(messages("agentNoticeOptions.hint")).asPageSubHeading2(),
+                items  = AgentNoticeOptions.checkboxItems
+            )
+        )
+
+        <div class="govuk-button-group">
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+                @messages("site.continue")
+            </button>
+            <a class="govuk-link" href="/paye-expenses-and-benefits/agent">Cancel</a>
+        </div>
+
+        <div class="govuk-inset-text">
+            @messages("agentNoticeOptions.inset.text")
+        </div>
+    }
+}

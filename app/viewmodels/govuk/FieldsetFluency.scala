@@ -64,5 +64,12 @@ trait FieldsetFluency {
 
     def withCssClass(newClass: String): Legend =
       legend.copy(classes = s"${legend.classes} $newClass")
+
+    def asPageSubHeading(size: LegendSize = LegendSize.Medium): Legend =
+      legend.copy(isPageHeading = false).withCssClass(size.toString)
+
+    def asPageSubHeading2(size: LegendSize = LegendSize.Small): Legend =
+      legend.copy(isPageHeading = false).withCssClass(size.toString)
+
   }
 }

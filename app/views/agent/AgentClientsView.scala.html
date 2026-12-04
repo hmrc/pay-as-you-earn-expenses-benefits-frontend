@@ -14,6 +14,7 @@
  * limitations under the License.
  *@
 
+@import models.NormalMode
 @import config.FrontendAppConfig
 @import models.clientlist.SearchType
 @import viewmodels.agent.AgentNavigation
@@ -107,7 +108,7 @@
     <h2 class="govuk-heading-m">@messages("agentAtAGlance.noticeOptions.heading")</h2>
     <p class="govuk-body">@messages("agentAtAGlance.noticeOptions.p1")</p>
     <ul class="govuk-list">
-        <li><a class="govuk-link" id="notice-options" href="@controllers.atAGlance.routes.AgentPlaceholderController.noticeOptions()">@messages("agentAtAGlance.noticeOptions.change")</a></li>
+        <li><a class="govuk-link" id="notice-options" href="@controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(NormalMode)">@messages("agentAtAGlance.noticeOptions.change")</a></li>
         <li><a class="govuk-link" id="notification-email" href="@controllers.atAGlance.routes.AgentPlaceholderController.notificationEmail()">@messages("agentAtAGlance.noticeOptions.email")</a></li>
     </ul>
 }

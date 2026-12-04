@@ -57,6 +57,18 @@ org1.title = ORG1 placeholder
 org1.heading = ORG1 placeholder
 org1.reference = Employer reference: {0}
 
+agentNoticeOptions.title = AG2 placeholder
+agentNoticeOptions.heading = Change notice options for all you clients
+agentNoticeOptions.option1 = Apply changes to all clients
+agentNoticeOptions.checkYourAnswersLabel = AG2 placeholder
+agentNoticeOptions.error.required = Select "Apply changes to all clients" to continue
+agentNoticeOptions.change.hidden = AG2 placeholder
+agentNoticeOptions.paragraph = You can choose to get your clients' PAYE statutory notices online instead of by post. Any change you will make will apply to all your clients.
+agentNoticeOptions.details.summary = Which notices this covers
+agentNoticeOptions.details.content = This page allows agents to opt to view all clients PAYE statutory notices online. Rather than having to change how each individual client receives notices you can apply changes to all clients.
+agentNoticeOptions.hint = Confirm you want to change notice options
+agentNoticeOptions.inset.text = If you want to change how you receive an individual clients' notices, you must search for the client first. Please click Cancel to return to the previous page.
+
 clientSearch.error.searchType.required = Select what you want to search by
 clientSearch.employerName.error.required = Enter the employer name
 clientSearch.employerName.error.length = Employer name must be 28 characters or less

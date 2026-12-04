@@ -30,5 +30,9 @@ GET         /agent/try-again                             controllers.atAGlance.A
 GET         /agent/clients                               controllers.atAGlance.AgentClientsController.onPageLoad()
 GET         /agent/clients/download                      controllers.atAGlance.AgentPlaceholderController.downloadClients()
 GET         /agent/filing-choices                        controllers.atAGlance.AgentPlaceholderController.filingChoices()
-GET         /agent/notice-options                        controllers.atAGlance.AgentPlaceholderController.noticeOptions()
 GET         /agent/notification-email                    controllers.atAGlance.AgentPlaceholderController.notificationEmail()
+
+GET        /agent/notice-options                        controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = NormalMode)
+POST       /agent/notice-options                        controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = NormalMode)
+GET        /agent/change-notice-options                  controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
+POST       /agent/change-notice-options                controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
