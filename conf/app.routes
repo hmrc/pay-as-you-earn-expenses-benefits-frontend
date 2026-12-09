@@ -34,5 +34,10 @@ GET         /agent/notification-email                    controllers.atAGlance.A
 
 GET        /agent/notice-options                        controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = NormalMode)
 POST       /agent/notice-options                        controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = NormalMode)
-GET        /agent/change-notice-options                  controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
-POST       /agent/change-notice-options                controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
+GET        /agent/change-notice-options                 controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
+POST       /agent/change-notice-options                 controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
+
+GET        /agent/notice-options/change                        controllers.noticeOptions.AgentChangeNoticeOptionsController.onPageLoad(mode: Mode = NormalMode)
+POST       /agent/notice-options/change                        controllers.noticeOptions.AgentChangeNoticeOptionsController.onSubmit(mode: Mode = NormalMode)
+GET        /agent/notice-options/check-change                  controllers.noticeOptions.AgentChangeNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
+POST       /agent/notice-options/check-change                  controllers.noticeOptions.AgentChangeNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
