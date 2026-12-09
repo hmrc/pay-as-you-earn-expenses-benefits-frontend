@@ -41,3 +41,6 @@ GET        /agent/notice-options/change                        controllers.notic
 POST       /agent/notice-options/change                        controllers.noticeOptions.AgentChangeNoticeOptionsController.onSubmit(mode: Mode = NormalMode)
 GET        /agent/notice-options/check-change                  controllers.noticeOptions.AgentChangeNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
 POST       /agent/notice-options/check-change                  controllers.noticeOptions.AgentChangeNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
+GET        /agent/change-notice-options                  controllers.noticeOptions.AgentNoticeOptionsController.onPageLoad(mode: Mode = CheckMode)
+POST       /agent/change-notice-options                controllers.noticeOptions.AgentNoticeOptionsController.onSubmit(mode: Mode = CheckMode)
+GET        /aG9                                          controllers.AG9Controller.onPageLoad(mode: Mode = NormalMode)
