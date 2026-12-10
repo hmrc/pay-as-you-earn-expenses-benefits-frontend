@@ -28,13 +28,13 @@ class AgentChangeNoticeOptionsFormProvider @Inject() extends Mappings {
   def apply(): Form[AgentChangeNoticeOptions] =
     Form(
       mapping(
-        "value1" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
-        "value2" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
-        "value3" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
-        "value4" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required")
+        "p6" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
+        "p6B" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
+        "p9_p9B" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required"),
+        "sl1_sl2" -> enumerable[AgentChangeNoticeOptions.Choices]("AgentChangeNoticeOptions.error.required")
       )(AgentChangeNoticeOptions.apply)(data => Some(Tuple.fromProductTyped(data))).verifying("AgentChangeNoticeOptions.error.allNoChange", data =>
-        Seq(data.value1, data.value2, data.value3, data.value4)
-          .exists(_ != AgentChangeNoticeOptions.Option1)
+        Seq(data.p6, data.p6B, data.p9_p9B, data.sl1_sl2)
+          .exists(_ != AgentChangeNoticeOptions.noChange)
       )
     )
 }

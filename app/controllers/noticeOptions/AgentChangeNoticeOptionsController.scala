@@ -18,9 +18,9 @@ package controllers.noticeOptions
 
 import controllers.actions.*
 import forms.AgentChangeNoticeOptionsFormProvider
-import models.Mode
+import models.{AgentChangeNoticeOptions, Mode}
 import navigation.Navigator
-import pages.AgentChangeNoticeOptionsPage
+import pages.{AgentChangeNoticeOptionsPage, AgentNoticeOptionsPage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -47,13 +47,25 @@ class AgentChangeNoticeOptionsController @Inject()(
   def onPageLoad(mode: Mode): Action[AnyContent] = (identify andThen getData andThen requireData) {
     implicit request =>
 
-      val preparedForm = request.userAnswers.get(AgentChangeNoticeOptionsPage) match {
-        case None => form
-        case Some(value) => form.fill(value)
-      }
+        request.userAnswers.get(AgentNoticeOptionsPage) match {
+          case None =>
 
-      Ok(view(preparedForm, mode, request.enrolmentReference.value))
-  }
+            Redirect(controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(mode))
+
+          case Some(_) =>
+
+            val preparedForm = request.userAnswers.get(AgentChangeNoticeOptionsPage) match {
+
+              case None =>
+                form.fill(AgentChangeNoticeOptions.defaultAnswers)
+
+              case Some(value) =>
+                form.fill(value)
+            }
+
+            Ok(view(preparedForm, mode, request.enrolmentReference.value))
+        }
+    }
 
   def onSubmit(mode: Mode): Action[AnyContent] = (identify andThen getData andThen requireData).async {
     implicit request =>

@@ -21,7 +21,7 @@ import play.api.libs.json.JsPath
 
 case object AgentChangeNoticeOptionsPage extends QuestionPage[AgentChangeNoticeOptions] {
 
-  override def path: JsPath = JsPath \ toString
+  override def path: JsPath = JsPath \ "noticeOptionsJourney" \ toString
 
-  override def toString: String = "AgentChangeNoticeOptions"
+  override def toString: String = "agentChangeNoticeOptions"
 }

@@ -22,24 +22,32 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.RadioItem
 import play.api.libs.json._
 
 case class AgentChangeNoticeOptions(
-                value1: AgentChangeNoticeOptions.Choices,
-                value2: AgentChangeNoticeOptions.Choices,
-                value3: AgentChangeNoticeOptions.Choices,
-                value4: AgentChangeNoticeOptions.Choices
+                p6: AgentChangeNoticeOptions.Choices,
+                p6B: AgentChangeNoticeOptions.Choices,
+                p9_p9B: AgentChangeNoticeOptions.Choices,
+                sl1_sl2: AgentChangeNoticeOptions.Choices
               )
 
 object AgentChangeNoticeOptions extends Enumerable.Implicits {
 
   sealed trait Choices
   
-  case object Option1 extends WithName("option1") with Choices
-  case object Option2 extends WithName("option2") with Choices
-  case object Option3 extends WithName("option3") with Choices
+  case object noChange extends WithName("noChange") with Choices
+  case object online extends WithName("online") with Choices
+  case object byPost extends WithName("byPost") with Choices
 
+  
   val values: Seq[Choices] = Seq(
-    Option1, Option2, Option3
+    noChange, online, byPost
   )
-
+  
+  val defaultAnswers = AgentChangeNoticeOptions(
+    p6 = AgentChangeNoticeOptions.noChange,
+    p6B = AgentChangeNoticeOptions.noChange,
+    p9_p9B = AgentChangeNoticeOptions.noChange,
+    sl1_sl2 = AgentChangeNoticeOptions.noChange
+  )
+  
   def options(implicit messages: Messages): Seq[RadioItem] = values.zipWithIndex.map {
     case (value, index) =>
       RadioItem(

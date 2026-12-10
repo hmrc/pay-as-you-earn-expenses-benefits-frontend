@@ -29,11 +29,11 @@ class AgentChangeNoticeOptionsSpec extends AnyFreeSpec with Matchers with ScalaC
 
   private val genAgentChangeNoticeOptions: Gen[AgentChangeNoticeOptions] =
     for {
-      value1 <- Gen.oneOf(AgentChangeNoticeOptions.values)
-      value2 <- Gen.oneOf(AgentChangeNoticeOptions.values)
-      value3 <- Gen.oneOf(AgentChangeNoticeOptions.values)
-      value4 <- Gen.oneOf(AgentChangeNoticeOptions.values)
-    } yield AgentChangeNoticeOptions(value1, value2, value3, value4)
+      p6 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+      p6B <- Gen.oneOf(AgentChangeNoticeOptions.values)
+      p9_p9B <- Gen.oneOf(AgentChangeNoticeOptions.values)
+      sl1_sl2 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+    } yield AgentChangeNoticeOptions(p6, p6B, p9_p9B, sl1_sl2)
 
 
   "AgentChangeNoticeOptions" - {
@@ -54,10 +54,10 @@ class AgentChangeNoticeOptionsSpec extends AnyFreeSpec with Matchers with ScalaC
       forAll(invalidValueGen) {
         invalidValue =>
           val json = Json.obj(
-            "value1" -> invalidValue,
-            "value2" -> AgentChangeNoticeOptions.Option1.toString,
-            "value3" -> AgentChangeNoticeOptions.Option1.toString,
-            "value4" -> AgentChangeNoticeOptions.Option1.toString
+            "p6" -> invalidValue,
+            "p6_B" -> AgentChangeNoticeOptions.noChange.toString,
+            "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+            "sl1_sl2" -> AgentChangeNoticeOptions.noChange.toString
           )
 
           json.validate[AgentChangeNoticeOptions].isError mustBe true
@@ -67,10 +67,10 @@ class AgentChangeNoticeOptionsSpec extends AnyFreeSpec with Matchers with ScalaC
       forAll(genAgentChangeNoticeOptions) {
         agentChangeNoticeOptions =>
         Json.toJson(agentChangeNoticeOptions) mustEqual Json.obj(
-          "value1" -> JsString(agentChangeNoticeOptions.value1.toString),
-          "value2" -> JsString(agentChangeNoticeOptions.value2.toString),
-          "value3" -> JsString(agentChangeNoticeOptions.value3.toString),
-          "value4" -> JsString(agentChangeNoticeOptions.value4.toString)
+          "p6" -> JsString(agentChangeNoticeOptions.p6.toString),
+          "p6B" -> JsString(agentChangeNoticeOptions.p6B.toString),
+          "p9_p9B" -> JsString(agentChangeNoticeOptions.p9_p9B.toString),
+          "sl1_sl2" -> JsString(agentChangeNoticeOptions.sl1_sl2.toString)
         )
     }
   }

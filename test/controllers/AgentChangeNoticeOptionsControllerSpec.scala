@@ -65,10 +65,10 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
       val previousAnswers = AgentChangeNoticeOptions(
-        AgentChangeNoticeOptions.Option1,
-        AgentChangeNoticeOptions.Option2,
-        AgentChangeNoticeOptions.Option3,
-        AgentChangeNoticeOptions.Option1
+        AgentChangeNoticeOptions.noChange,
+        AgentChangeNoticeOptions.online,
+        AgentChangeNoticeOptions.byPost,
+        AgentChangeNoticeOptions.noChange
       )
 
       val userAnswers = UserAnswers(userAnswersId).set(AgentChangeNoticeOptionsPage, previousAnswers).success.value
@@ -106,10 +106,10 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
         val request =
           FakeRequest(POST, agentChangeNoticeOptionsRoute)
             .withFormUrlEncodedBody(
-              "value1" -> AgentChangeNoticeOptions.Option1.toString,
-              "value2" -> AgentChangeNoticeOptions.Option2.toString,
-              "value3" -> AgentChangeNoticeOptions.Option1.toString,
-              "value4" -> AgentChangeNoticeOptions.Option1.toString
+              "p6" -> AgentChangeNoticeOptions.noChange.toString,
+              "p6B" -> AgentChangeNoticeOptions.online.toString,
+              "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+              "sl1_sl2" -> AgentChangeNoticeOptions.noChange.toString
             )
 
         val result = route(application, request).value
@@ -126,10 +126,10 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
 
       running(application) {
         val formData = Map(
-          "value1" -> "invalid value",
-          "value2" -> AgentChangeNoticeOptions.Option1.toString,
-          "value3" -> AgentChangeNoticeOptions.Option1.toString,
-          "value4" -> AgentChangeNoticeOptions.Option1.toString
+          "p6" -> "invalid value",
+          "p6B" -> AgentChangeNoticeOptions.noChange.toString,
+          "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+          "sl1_sl2" -> AgentChangeNoticeOptions.noChange.toString
         )
 
         val request =
@@ -170,10 +170,10 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
         val request =
           FakeRequest(POST, agentChangeNoticeOptionsRoute)
             .withFormUrlEncodedBody(
-              "value1" -> AgentChangeNoticeOptions.Option1.toString,
-              "value2" -> AgentChangeNoticeOptions.Option2.toString,
-              "value3" -> AgentChangeNoticeOptions.Option1.toString,
-              "value4" -> AgentChangeNoticeOptions.Option1.toString
+              "p6" -> AgentChangeNoticeOptions.noChange.toString,
+              "p6B" -> AgentChangeNoticeOptions.online.toString,
+              "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+              "sl1_sl2" -> AgentChangeNoticeOptions.noChange.toString
             )
 
         val result = route(application, request).value

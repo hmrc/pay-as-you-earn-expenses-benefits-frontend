@@ -41,10 +41,10 @@ class AgentChangeNoticeOptionsFormProviderSpec extends AnyFreeSpec with Matchers
   private val form = new AgentChangeNoticeOptionsFormProvider()()
 
   private val validData = Map(
-    "value1" -> AgentChangeNoticeOptions.Option1.toString,
-    "value2" -> AgentChangeNoticeOptions.Option2.toString,
-    "value3" -> AgentChangeNoticeOptions.Option1.toString,
-    "value4" -> AgentChangeNoticeOptions.Option3.toString
+    "p6" -> AgentChangeNoticeOptions.noChange.toString,
+    "p6B" -> AgentChangeNoticeOptions.online.toString,
+    "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+    "sl1_sl2" -> AgentChangeNoticeOptions.byPost.toString
   )
 
   "AgentChangeNoticeOptionsFormProvider" - {
@@ -54,44 +54,44 @@ class AgentChangeNoticeOptionsFormProviderSpec extends AnyFreeSpec with Matchers
 
       boundForm.hasErrors mustBe false
       boundForm.get mustEqual AgentChangeNoticeOptions(
-        AgentChangeNoticeOptions.Option1,
-        AgentChangeNoticeOptions.Option2,
-        AgentChangeNoticeOptions.Option1,
-        AgentChangeNoticeOptions.Option3
+        AgentChangeNoticeOptions.noChange,
+        AgentChangeNoticeOptions.online,
+        AgentChangeNoticeOptions.noChange,
+        AgentChangeNoticeOptions.byPost
       )
     }
 
     "must not bind an invalid value" in {
-      val boundForm = form.bind(validData.updated("value1", "invalid"))
+      val boundForm = form.bind(validData.updated("p6", "invalid"))
 
       boundForm.hasErrors mustBe true
-      boundForm.errors.exists(_.key == "value1") mustBe true
+      boundForm.errors.exists(_.key == "p6") mustBe true
     }
 
     "must not bind when a value is missing" in {
-      val boundForm = form.bind(validData - "value1")
+      val boundForm = form.bind(validData - "p6")
 
       boundForm.hasErrors mustBe true
       boundForm.errors.exists(error =>
-        error.key == "value1" && error.message == "AgentChangeNoticeOptions.error.required"
+        error.key == "p6" && error.message == "AgentChangeNoticeOptions.error.required"
       ) mustBe true
     }
 
     "must not bind when a value is blank" in {
-      val boundForm = form.bind(validData.updated("value1", ""))
+      val boundForm = form.bind(validData.updated("p6", ""))
 
       boundForm.hasErrors mustBe true
       boundForm.errors.exists(error =>
-        error.key == "value1" && error.message == "AgentChangeNoticeOptions.error.required"
+        error.key == "p6" && error.message == "AgentChangeNoticeOptions.error.required"
       ) mustBe true
     }
 
     "must reject the form when all four answers are No change" in {
       val allNoChange = Map(
-        "value1" -> AgentChangeNoticeOptions.Option1.toString,
-        "value2" -> AgentChangeNoticeOptions.Option1.toString,
-        "value3" -> AgentChangeNoticeOptions.Option1.toString,
-        "value4" -> AgentChangeNoticeOptions.Option1.toString
+        "p6" -> AgentChangeNoticeOptions.noChange.toString,
+        "p6B" -> AgentChangeNoticeOptions.noChange.toString,
+        "p9_p9B" -> AgentChangeNoticeOptions.noChange.toString,
+        "sl1_sl2" -> AgentChangeNoticeOptions.noChange.toString
       )
 
       val boundForm = form.bind(allNoChange)
