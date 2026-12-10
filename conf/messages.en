@@ -159,3 +159,17 @@ AgentChangeNoticeOptions.checkYourAnswersLabel = Check changed notice options
 AgentChangeNoticeOptions.error.required = Please select an option
 AgentChangeNoticeOptions.error.allNoChange = Choose ''Online'' or ''By post'' for at least one notice.
 AgentChangeNoticeOptions.change.hidden = Change notice options
+
+agentConfirmNoticeOptions.title = Check your notice options before you confirm
+agentConfirmNoticeOptions.heading = Check your notice options before you confirm
+agentConfirmNoticeOptions.intro = These settings will apply to all your clients.
+agentConfirmNoticeOptions.p6 = P6 – employee's tax code
+agentConfirmNoticeOptions.p6b = P6(B) – employee's amended tax code following the Budget
+agentConfirmNoticeOptions.p9 = P9 and P9(B) – employee's tax code for the new year
+agentConfirmNoticeOptions.sl = SL1 and SL2 – student loan start and stop notices
+agentConfirmNoticeOptions.online = Online
+agentConfirmNoticeOptions.noChange = No change
+agentConfirmNoticeOptions.byPost = By post
+agentConfirmNoticeOptions.confirm.heading = Now confirm the change
+agentConfirmNoticeOptions.confirm.paragraph = By confirming, you are changing how you get these notices for all your clients.
+agentConfirmNoticeOptions.confirm.button = Confirm and change notice options
