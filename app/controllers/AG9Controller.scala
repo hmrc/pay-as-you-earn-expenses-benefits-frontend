@@ -23,14 +23,14 @@ import javax.inject.Inject
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import views.html.agent.AgentConfirmNoticeOptions
+import views.html.agent.AgentConfirmNoticeOptionsView
 
 class AG9Controller @Inject()(
                                        override val messagesApi: MessagesApi,
                                        getData: DataRetrievalAction,
                                        requireData: DataRequiredAction,
                                        val controllerComponents: MessagesControllerComponents,
-                                       view: AgentConfirmNoticeOptions,
+                                       view: AgentConfirmNoticeOptionsView,
                                        identify: AgentIdentifierAction
                                      ) extends FrontendBaseController with I18nSupport {
 
