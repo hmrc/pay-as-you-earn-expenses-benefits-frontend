@@ -29,6 +29,10 @@ class NavigatorSpec extends SpecBase {
 
     "in Normal mode" - {
 
+      "must go from AgentNoticeOptionsPage to AgentChangeNoticeOptionsController" in {
+        navigator.nextPage(AgentNoticeOptionsPage,NormalMode,UserAnswers("id")) mustBe controllers.noticeOptions.routes.AgentChangeNoticeOptionsController.onPageLoad(NormalMode)
+      }
+
       "must go from a page that doesn't exist in the route map to Index" in {
 
         case object UnknownPage extends Page

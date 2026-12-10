@@ -57,17 +57,17 @@ org1.title = ORG1 placeholder
 org1.heading = ORG1 placeholder
 org1.reference = Employer reference: {0}
 
-agentNoticeOptions.title = AG2 placeholder
+agentNoticeOptions.title = Notice Options
 agentNoticeOptions.heading = Change notice options for all you clients
 agentNoticeOptions.option1 = Apply changes to all clients
 agentNoticeOptions.checkYourAnswersLabel = AG2 placeholder
-agentNoticeOptions.error.required = Select "Apply changes to all clients" to continue
+agentNoticeOptions.error.required = Select ''Apply changes to all clients'' to continue
 agentNoticeOptions.change.hidden = AG2 placeholder
-agentNoticeOptions.paragraph = You can choose to get your clients' PAYE statutory notices online instead of by post. Any change you will make will apply to all your clients.
+agentNoticeOptions.paragraph = You can choose to get your clients'' PAYE statutory notices online instead of by post. Any change you will make will apply to all your clients.
 agentNoticeOptions.details.summary = Which notices this covers
 agentNoticeOptions.details.content = This page allows agents to opt to view all clients PAYE statutory notices online. Rather than having to change how each individual client receives notices you can apply changes to all clients.
 agentNoticeOptions.hint = Confirm you want to change notice options
-agentNoticeOptions.inset.text = If you want to change how you receive an individual clients' notices, you must search for the client first. Please click Cancel to return to the previous page.
+agentNoticeOptions.inset.text = If you want to change how you receive an individual clients'' notices, you must search for the client first. Please click ''Cancel'' to return to the previous page.
 
 clientSearch.error.searchType.required = Select what you want to search by
 clientSearch.employerName.error.required = Enter the employer name
@@ -140,3 +140,22 @@ agentPlaceholder.notificationEmail = Notifications email
 
 agentClients.title = AG4 placeholder
 agentClients.heading = AG4 placeholder
+
+AgentChangeNoticeOptions.title = Change notice options
+AgentChangeNoticeOptions.heading = How do you want to get all notices for all your clients?
+AgentChangeNoticeOptions.subheading1 = P6 - employee''s tax code
+AgentChangeNoticeOptions.subheading2 = P6(B) - employee''s amended tax code following the budget
+AgentChangeNoticeOptions.subheading3 = P9 and P9(B) - employee''s tax code for the next tax year
+AgentChangeNoticeOptions.subheading4 = SL1 and SL2 - student loan start and stop notices
+AgentChangeNoticeOptions.hint1 = Sent when an employee''s tax code changes during the year.
+AgentChangeNoticeOptions.hint2 = Sent when the Budget changes tax codes.
+AgentChangeNoticeOptions.hint3 = Covers both daily and bulk issue.
+AgentChangeNoticeOptions.hint4 = Tells you when to start or stop student loan deductions.
+AgentChangeNoticeOptions.noChange = No change
+AgentChangeNoticeOptions.online = Online
+AgentChangeNoticeOptions.byPost = By post
+AgentChangeNoticeOptions.warningText = Any change you make here applies to all your clients. If you leave a notice as ''No Change'', your current settings stay the same.
+AgentChangeNoticeOptions.checkYourAnswersLabel = Check changed notice options
+AgentChangeNoticeOptions.error.required = Please select an option
+AgentChangeNoticeOptions.error.allNoChange = Choose ''Online'' or ''By post'' for at least one notice.
+AgentChangeNoticeOptions.change.hidden = Change notice options

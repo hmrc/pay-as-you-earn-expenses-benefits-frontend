@@ -1,0 +1,97 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import views.html.agent.AgentCaption
+@import viewmodels.agent.AgentNavigation
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
+
+@this(
+    layout: templates.Layout,
+    formHelper: FormWithCSRF,
+    navigation: AgentNavigation,
+    caption: AgentCaption,
+    govukErrorSummary: GovukErrorSummary,
+    govukRadios: GovukRadios,
+    govukButton: GovukButton
+)
+
+@(form: Form[_], mode: Mode, agentReference: String)(implicit request: Request[_], messages: Messages)
+
+@layout(
+    pageTitle = title(form, messages("AgentChangeNoticeOptions.title")),
+    serviceNavigation = Some(navigation.full(agentReference, controllers.noticeOptions.routes.AgentNoticeOptionsController.onPageLoad(mode).url))
+) {
+
+    @formHelper(action = noticeOptions.routes.AgentChangeNoticeOptionsController.onSubmit(mode), Symbol("autoComplete") -> "off") {
+
+        @caption(agentReference)
+
+        <h1 class="govuk-heading-xl">@messages("AgentChangeNoticeOptions.heading")</h1>
+
+        <div class="govuk-warning-text">
+            <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+            <strong class="govuk-warning-text__text">
+                <span class="govuk-visually-hidden">Warning</span>
+                @messages("AgentChangeNoticeOptions.warningText")
+            </strong>
+        </div>
+
+        @if(form.errors.nonEmpty) {
+            @govukErrorSummary(ErrorSummaryViewModel(form,  errorLinkOverrides = Map("value" -> "value_0")))
+        }
+
+        @govukRadios(
+            RadiosViewModel(
+                field  = form("p6"),
+                legend = LegendViewModel(messages("AgentChangeNoticeOptions.subheading1")).asPageSubHeading2(),
+                items  = AgentChangeNoticeOptions.options
+            ).inline().withHint(Hint(content = Text(messages("AgentChangeNoticeOptions.hint1"))))
+        )
+
+        @govukRadios(
+            RadiosViewModel(
+                field  = form("p6B"),
+                legend = LegendViewModel(messages("AgentChangeNoticeOptions.subheading2")).asPageSubHeading2(),
+                items  = AgentChangeNoticeOptions.options
+            ).inline().withHint(Hint(content = Text(messages("AgentChangeNoticeOptions.hint2"))))
+        )
+
+        @govukRadios(
+            RadiosViewModel(
+                field  = form("p9_p9B"),
+                legend = LegendViewModel(messages("AgentChangeNoticeOptions.subheading3")).asPageSubHeading2(),
+                items  = AgentChangeNoticeOptions.options
+            ).inline().withHint(Hint(content = Text(messages("AgentChangeNoticeOptions.hint3"))))
+        )
+
+        @govukRadios(
+            RadiosViewModel(
+                field  = form("sl1_sl2"),
+                legend = LegendViewModel(messages("AgentChangeNoticeOptions.subheading4")).asPageSubHeading2(),
+                items  = AgentChangeNoticeOptions.options
+            ).inline().withHint(Hint(content = Text(messages("AgentChangeNoticeOptions.hint4"))))
+        )
+
+
+        <div class="govuk-button-group">
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+                @messages("site.continue")
+            </button>
+            <a class="govuk-link" href="/paye-expenses-and-benefits/agent">Cancel</a>
+        </div>
+    }
+}

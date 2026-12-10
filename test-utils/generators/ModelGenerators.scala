@@ -22,6 +22,16 @@ import org.scalacheck.{Arbitrary, Gen}
 
 trait ModelGenerators {
 
+  implicit lazy val arbitraryAgentChangeNoticeOptions: Arbitrary[AgentChangeNoticeOptions] =
+    Arbitrary {
+      for {
+        value1 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+        value2 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+        value3 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+        value4 <- Gen.oneOf(AgentChangeNoticeOptions.values)
+      } yield AgentChangeNoticeOptions(value1, value2, value3, value4)
+    }
+
   implicit lazy val arbitraryAgentNoticeOptions: Arbitrary[AgentNoticeOptions] =
     Arbitrary {
       Gen.oneOf(AgentNoticeOptions.values)
