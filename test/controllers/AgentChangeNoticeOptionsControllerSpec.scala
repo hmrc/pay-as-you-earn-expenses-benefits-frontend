@@ -19,12 +19,12 @@ package controllers
 import base.SpecBase
 import controllers.actions.FakeAgentIdentifierAction
 import forms.AgentChangeNoticeOptionsFormProvider
-import models.{AgentChangeNoticeOptions, NormalMode, UserAnswers}
+import models.{AgentChangeNoticeOptions, AgentNoticeOptions, NormalMode, UserAnswers}
 import navigation.{FakeNavigator, Navigator}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar
-import pages.AgentChangeNoticeOptionsPage
+import pages.{AgentChangeNoticeOptionsPage, AgentNoticeOptionsPage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
@@ -40,6 +40,7 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
 
   private val agentReference = FakeAgentIdentifierAction.enrolmentReference.value
   lazy val agentChangeNoticeOptionsRoute = noticeOptions.routes.AgentChangeNoticeOptionsController.onPageLoad(NormalMode).url
+  val previousPageAnswer = AgentNoticeOptions.Option1
 
   val formProvider = new AgentChangeNoticeOptionsFormProvider()
   val form = formProvider()
@@ -48,7 +49,13 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
 
     "must return OK and the correct view for a GET" in {
 
-      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+      val previousPageAnswer: Set[AgentNoticeOptions] = Set(AgentNoticeOptions.Option1)
+
+      val userAnswers = emptyUserAnswers
+        .set(AgentNoticeOptionsPage, previousPageAnswer)
+        .success.value
+
+      val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
         val request = FakeRequest(GET, agentChangeNoticeOptionsRoute)
@@ -58,7 +65,7 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
         val view = application.injector.instanceOf[AgentChangeNoticeOptionsView]
 
         status(result) mustEqual OK
-        contentAsString(result) mustEqual view(form, NormalMode, agentReference)(request, messages(application)).toString
+        contentAsString(result) mustEqual view(form.fill(AgentChangeNoticeOptions.defaultAnswers), NormalMode, agentReference)(request, messages(application)).toString
       }
     }
 
@@ -71,7 +78,13 @@ class AgentChangeNoticeOptionsControllerSpec extends SpecBase with MockitoSugar 
         AgentChangeNoticeOptions.noChange
       )
 
-      val userAnswers = UserAnswers(userAnswersId).set(AgentChangeNoticeOptionsPage, previousAnswers).success.value
+      val previousPageAnswers: Set[AgentNoticeOptions] = Set(AgentNoticeOptions.Option1)
+
+      val userAnswers = UserAnswers(userAnswersId)
+        .set(AgentNoticeOptionsPage, previousPageAnswers)
+        .success.value
+        .set(AgentChangeNoticeOptionsPage, previousAnswers)
+        .success.value
 
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
