@@ -20,6 +20,7 @@ import com.fasterxml.jackson.core.JsonParseException
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.http.Fault
 import models.clientlist.*
+import models.requests.SetNoticeOptionsRequest
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
@@ -54,12 +55,15 @@ class PayeExbConnectorISpec
 
   private val statusPath  = "/paye-exb/client-list/status"
   private val clientsPath = "/paye-exb/clients/all"
+  private val noticeOptionsPath = "/paye-exb/set-notice-options"
 
   private val credentialId = "cred-id-1234"
 
   private val statusRequestBody = Json.obj("credentialId" -> credentialId, "service" -> "PAYE", "gracePeriod" -> 14400).toString
 
   private val clientsRequest = GetAllClientsRequest("AB1234", credentialId)
+
+  private val noticeOptionsRequest = SetNoticeOptionsRequest(credentialId = credentialId, irAgentId = "AB1234", setSubServices = "P6|P9|P9B", unsetSubServices = "P6B|SL12", timestamp = "2026-12-18T12:00:00Z", serviceName = "PAYE")
 
   private val client = PayeClient(1L, "Acme Ltd", Some("Trading"), 123, "123/AB45678", "123PA00123456", Some("REF1"), true)
 
@@ -185,5 +189,49 @@ class PayeExbConnectorISpec
         connector.getAllClients(clientsRequest).failed.futureValue mustBe a[Throwable]
       }
     }
+
+    "setNoticeOptions" - {
+
+      "must successfully submit notice options to paye-exb" in {
+        stubPost(noticeOptionsPath, 200, "")
+
+        connector.setNoticeOptions(noticeOptionsRequest).futureValue.status mustBe 200
+      }
+
+      "must send the notice options request as JSON" in {
+        stubPost(noticeOptionsPath, 200, "")
+
+        connector.setNoticeOptions(noticeOptionsRequest).futureValue
+
+        server.verify(
+          1,
+          postRequestedFor(urlPathEqualTo(noticeOptionsPath))
+            .withHeader("Content-Type", containing("application/json"))
+            .withRequestBody(equalToJson(Json.toJson(noticeOptionsRequest).toString))
+        )
+      }
+
+      Seq(400, 401, 403, 404, 500, 502, 503).foreach { status =>
+        s"must fail with an UpstreamErrorResponse when paye-exb returns $status" in {
+          stubPost(noticeOptionsPath, status, "")
+
+          val result = connector.setNoticeOptions(noticeOptionsRequest).failed.futureValue
+
+          result mustBe an[UpstreamErrorResponse]
+          result.asInstanceOf[UpstreamErrorResponse].statusCode mustBe status
+        }
+      }
+
+      "must fail when paye-exb cannot be reached" in {
+        server.stubFor(
+          post(urlPathEqualTo(noticeOptionsPath))
+            .willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER))
+        )
+
+        connector.setNoticeOptions(noticeOptionsRequest).failed.futureValue mustBe a[Throwable]
+      }
+    }
+
+
   }
 }
