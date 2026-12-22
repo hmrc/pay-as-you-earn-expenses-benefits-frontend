@@ -28,10 +28,12 @@ class Navigator @Inject()() {
 
   private val normalRoutes: Page => UserAnswers => Call = {
     case AgentNoticeOptionsPage => _ => controllers.noticeOptions.routes.AgentChangeNoticeOptionsController.onPageLoad(NormalMode)
+    case AgentChangeNoticeOptionsPage => _ => controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad()
     case _ => _ => routes.IndexController.onPageLoad()
   }
 
   private val checkRouteMap: Page => UserAnswers => Call = {
+    case AgentChangeNoticeOptionsPage => _ => controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad()
     case _ => _ => routes.CheckYourAnswersController.onPageLoad()
   }
 

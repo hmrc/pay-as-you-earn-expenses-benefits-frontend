@@ -21,9 +21,10 @@ import models.clientlist.{ClientListStatus, ClientListStatusRequest, GetAllClien
 import play.api.Logging
 import play.api.libs.json.Json
 import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
-import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps, UpstreamErrorResponse}
+import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.HttpReads.Implicits.*
+import models.requests.SetNoticeOptionsRequest
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
@@ -67,4 +68,33 @@ class PayeExbConnector @Inject()(val http: HttpClientV2,
           logger.error("[PayeExbConnector][getAllClients] unexpected error", e)
           Future.failed(e)
       }
+
+  def setNoticeOptions(request: SetNoticeOptionsRequest)(implicit hc: HeaderCarrier): Future[HttpResponse] =
+    http
+      .post(url"${config.payeExbUrl}/set-notice-options")
+      .withBody(Json.toJson(request))
+      .execute[HttpResponse]
+      .flatMap { response =>
+        if (response.status >= 200 && response.status < 300) {
+          Future.successful(response)
+        } else {
+          Future.failed(
+            UpstreamErrorResponse(
+              response.body,
+              response.status,
+              response.status
+            )
+          )
+        }
+      }
+      .recoverWith {
+        case e: UpstreamErrorResponse =>
+          logger.error(s"[PayeExbConnector][SetNoticeOptionsRequest] paye-exb returned an error: ${e.message}", e)
+          Future.failed(e)
+
+        case e =>
+          logger.error("[PayeExbConnector][SetNoticeOptionsRequest] unexpected error", e)
+          Future.failed(e)
+      }
+
 }
