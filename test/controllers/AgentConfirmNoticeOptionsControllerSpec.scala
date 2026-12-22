@@ -27,6 +27,8 @@ import views.html.agent.AgentConfirmNoticeOptionsView
 import play.api.test.CSRFTokenHelper.*
 
 class AgentConfirmNoticeOptionsControllerSpec extends SpecBase {
+  
+  lazy val agentConfirmNoticeOptionsRoute = controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad().url
 
   "Agent Confirm Notice Options Controller" - {
 
@@ -46,8 +48,7 @@ class AgentConfirmNoticeOptionsControllerSpec extends SpecBase {
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
-        val request = FakeRequest(GET, controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad().url
-        ).withCSRFToken
+        val request = FakeRequest(GET, agentConfirmNoticeOptionsRoute).withCSRFToken
 
         val result = route(application, request).value
 
@@ -66,8 +67,7 @@ class AgentConfirmNoticeOptionsControllerSpec extends SpecBase {
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
-        val request = FakeRequest(GET, controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad().url
-        ).withCSRFToken
+        val request = FakeRequest(GET, agentConfirmNoticeOptionsRoute).withCSRFToken
 
         val result = route(application, request).value
 
@@ -87,8 +87,7 @@ class AgentConfirmNoticeOptionsControllerSpec extends SpecBase {
       val application = applicationBuilder(userAnswers = Some(userAnswers)).build()
 
       running(application) {
-        val request = FakeRequest(GET,controllers.noticeOptions.routes.AgentConfirmNoticeOptionsController.onPageLoad().url
-        ).withCSRFToken
+        val request = FakeRequest(GET, agentConfirmNoticeOptionsRoute).withCSRFToken
 
         val result = route(application, request).value
 
